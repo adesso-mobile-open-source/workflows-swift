@@ -69,10 +69,9 @@ jobs:
         id: swift
         run: |
           set -euo pipefail
-          if find "${{ inputs.package-path }}" \
-            -path './.workflows-swift-config' -prune -o \
-            -name '*.swift' -type f -print \
-            | grep -q .; then
+          if [ -n "$(find "${{ inputs.package-path }}" \
+                -path '*/.workflows-swift-config' -prune -o \
+                -name '*.swift' -type f -print -quit)" ]; then
             echo "found=true" >> "$GITHUB_OUTPUT"
           else
             echo "found=false" >> "$GITHUB_OUTPUT"
